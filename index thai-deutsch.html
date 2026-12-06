@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เยอรมันสำหรับคนไทย</title>
+<style>
+:root{--bg:#fff;--fg:#2d2f33;--mut:#6b7078;--card:#f6f7f8;--line:#e3e5e8;--g:#00966E;--r:#D62612;--gt:#e6f5f0;--rt:#fbeae8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181a;--fg:#ececec;--mut:#a0a4ab;--card:#222427;--line:#33363a;--gt:#12332a;--rt:#3a1c19}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:8px 0 4px}h2{font-size:20px;margin:6px 0}
+.mut{color:var(--mut);font-size:15px}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--g);transition:width .4s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:104px;text-align:left;color:var(--fg);font:inherit;cursor:pointer}
+.tile b{display:block;font-size:18px}.tile.bonus{background:var(--rt);border-color:transparent}
+.tile .cy{font-size:26px;color:var(--g);font-weight:700}.tile.bonus .cy{color:var(--r)}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:14px;font-size:17px;font-weight:600;font-family:inherit;cursor:pointer;color:#fff;background:var(--r)}
+.btn.g{background:var(--g)}.btn.o{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+.seg{display:flex;gap:6px;margin:10px 0}.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+.seg .on{background:var(--g);color:#fff;border-color:var(--g)}
+.scene{perspective:1000px;margin:12px 0}
+.fc{position:relative;height:290px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.f{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.face.back{transform:rotateY(180deg);border-color:var(--g)}
+.big{font-size:32px;font-weight:700;line-height:1.2}.ph{font-size:19px;color:var(--r);margin-top:8px}
+.tip{margin-top:12px;font-size:15px;color:var(--mut);background:var(--bg);border-radius:10px;padding:8px 12px}
+.spk{margin-top:12px;min-height:48px;padding:0 20px;border-radius:24px;border:1px solid var(--g);background:var(--gt);color:var(--g);font-size:16px;font-weight:600;font-family:inherit;cursor:pointer}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.letters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.lt .cy{font-size:40px;font-weight:700;color:var(--g)}.lt .s{color:var(--r);font-weight:600}.lt .t{font-size:14px;color:var(--mut);margin:4px 0 8px}
+.lt .spk{margin:0;min-height:44px;padding:0 16px}
+.opt{display:block;width:100%;min-height:56px;margin:10px 0;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:18px;cursor:pointer;padding:8px 14px}
+.opt.ok{border-color:var(--g);background:var(--gt)}.opt.no{border-color:var(--r);background:var(--rt)}
+.q{font-size:28px;font-weight:700;text-align:center;margin:24px 0 12px}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+.gh{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;margin:10px 0 0;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:17px;font-weight:600;font-family:inherit;cursor:pointer}
+.tl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}.tl button,.tl span{min-width:48px;min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg);font-size:26px;font-weight:700;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.tl.sl span{background:var(--bg)}.tl.ok span{border-color:var(--g);background:var(--gt);color:var(--g)}.tl.no span{border-color:var(--r);background:var(--rt)}.tl button:disabled{opacity:.25}
+.mg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}.mc{min-height:92px;border-radius:14px;border:2px solid var(--line);background:var(--r);color:#fff;font-size:16px;font-weight:600;font-family:inherit;word-break:break-word;padding:6px;cursor:pointer}.mc.op{background:var(--card);color:var(--fg);border-color:var(--g)}.mc.dn{background:var(--gt);color:var(--g);border-color:var(--g)}
+</style></head><body><div id="app"></div>
+<script>
+var L="A a|อา|เหมือน อา;B b|เบ|เหมือน บ ใบไม้;C c|เซ|ออกเสียง เซ;D d|เด|เหมือน ด เด็ก;E e|เอ|เหมือน เอ;F f|เอฟ|เหมือน ฟ;G g|เก|เหมือน ก ไก่;H h|ฮา|เหมือน ฮ;I i|อี|เหมือน อี;J j|ยอท|ออกเสียงเหมือน ย;K k|คา|เหมือน ค/ก;L l|เอล|เหมือน ล;M m|เอม|เหมือน ม;N n|เอน|เหมือน น;O o|โอ|เหมือน โอ;P p|เป|เหมือน ป;Q q|คู|มักมาคู่กับ u (qu = ควึ);R r|แอร์|ออกเสียงในลำคอ;S s|เอส|หน้าสระออกเสียง ซ;T t|เท|เหมือน ท/ต;U u|อู|เหมือน อู;V v|เฟา|ออกเสียงเหมือน ฟ;W w|เว|ออกเสียงเหมือน ว;X x|อิกซ์|เหมือน กซ์;Y y|อึปซิลอน|ออกเสียงคล้าย อือ;Z z|เซท|ออกเสียงเหมือน ทส;Ä ä|แอ|เหมือน แอ;Ö ö|เออ|ห่อปากพูด เอ;Ü ü|อือ|ห่อปากพูด อี;ß|เอสเซท|เหมือน ss ซ เสียงยาว";
+L=L.split(";").map(function(x){var p=x.split("|");return{l:p[0],t:p[1],n:p[2]}});
+var D=[
+["m1","ทักทาย & มารยาท","👋",0,"สวัสดี|Hallo|ฮัลโล;สวัสดีตอนเช้า|Guten Morgen|กูเทน มอร์เกน;สวัสดีตอนเย็น|Guten Abend|กูเทน อาเบนท์;ราตรีสวัสดิ์|Gute Nacht|กูเทอ นัคท์;ลาก่อน|Auf Wiedersehen|เอาฟ์ วีเดอร์เซเอิน;ขอบคุณ|Danke|ดังเคอ;เชิญ / ไม่เป็นไร|Bitte|บิทเทอ;ขอโทษ|Entschuldigung|เอนท์ชูลดิกุง;ใช่|Ja|ยา;ไม่|Nein|ไนน์;ฉันชื่อ...|Ich heiße ...|อิช ไฮเซอ;สบายดีไหม|Wie geht’s?|วี เกตส์"],
+["m2","อาหารและร้านอาหาร","🍽️",0,"น้ำ|Wasser|วัสเซอร์;กาแฟ|Kaffee|คาเฟ;ขนมปัง|Brot|โบรท;ข้าว|Reis|ไรส์;เนื้อ|Fleisch|ไฟลช์;ผลไม้|Obst|โอพสท์;นม|Milch|มิลช์;เบียร์|Bier|เบียร์;ฉันหิว|Ich habe Hunger|อิช ฮาเบอ ฮุงเงอร์;ขอเมนูหน่อย|Die Speisekarte, bitte|ดี ชไปเซอคาร์เทอ บิทเทอ;คิดเงินด้วย|Die Rechnung, bitte|ดี เรชนุง บิทเทอ"],
+["m3","เดินทาง & ช้อปปิ้ง","🧭",0,"ราคาเท่าไหร่|Wie viel kostet das?|วี ฟีล คอสเทท ดาส;ห้องน้ำอยู่ที่ไหน|Wo ist die Toilette?|โว อิสท์ ดี ทอยเลทเทอ;สถานีรถไฟ|Bahnhof|บานโฮฟ;รถบัส|Bus|บุส;ตั๋ว|Fahrkarte|ฟาร์คาร์เทอ;ซ้าย|links|ลิงคส์;ขวา|rechts|เรชทส์;ตรงไป|geradeaus|เกอราเดอเอาส์;ช่วยด้วย!|Hilfe!|ฮิลเฟอ;ฉันไม่เข้าใจ|Ich verstehe nicht|อิช แฟร์ชเตเฮอ นิชท์;พูดช้า ๆ หน่อย|Bitte langsam|บิทเทอ ลังซัม"],
+["m4","ครอบครัว & ผู้คน","👨‍👩‍👧",0,"แม่|Mutter|มุทเทอร์;พ่อ|Vater|ฟาเทอร์;พี่/น้องชาย|Bruder|บรูเดอร์;พี่/น้องสาว|Schwester|ชเวสเทอร์;เพื่อน (ชาย)|Freund|ฟรอยนท์;แฟน / เพื่อนผู้หญิง|Freundin|ฟรอยน์ดิน;ลูก|Kind|คินท์;ผู้ชาย|Mann|มันน์;ผู้หญิง|Frau|เฟราว์;ฉันรักเธอ|Ich liebe dich|อิช ลีเบอ ดิช"],
+["b1","ตัวเลข 1–10","🔢",1,"หนึ่ง|eins|ไอนส์;สอง|zwei|ฉไว;สาม|drei|ไดร;สี่|vier|เฟียร์;ห้า|fünf|ฟึนฟ์;หก|sechs|เซ็กส์;เจ็ด|sieben|ซีเบิน;แปด|acht|อัคท์;เก้า|neun|นอยน์;สิบ|zehn|เซน"],
+["b2","วันในสัปดาห์","📅",1,"วันจันทร์|Montag|มอนทาก;วันอังคาร|Dienstag|ดีนสทาก;วันพุธ|Mittwoch|มิทโวค;วันพฤหัสบดี|Donnerstag|ดอนเนอร์สทาก;วันศุกร์|Freitag|ไฟรทาก;วันเสาร์|Samstag|ซัมสทาก;วันอาทิตย์|Sonntag|ซอนทาก"]];
+D.push(["m5","สุขภาพ & ร่างกาย","🩺",0,"ฉันป่วย|Ich bin krank|อิช บิน ครังค์;หมอ|Arzt|อาร์สท์;โรงพยาบาล|Krankenhaus|ครังเคนเฮาส์;ร้านขายยา|Apotheke|อาโปเทเคอ;ยา|Medikament|เมดิคาเมนท์;ปวดหัว|Kopfschmerzen|คอพฟ์ชแมร์เซิน;ปวดท้อง|Bauchschmerzen|เบาช์ชแมร์เซิน;ไข้|Fieber|ฟีเบอร์;หัว|Kopf|คอพฟ์;ท้อง|Bauch|เบาช์;มือ|Hand|ฮันท์;ตา|Auge|เอาเกอ;ฉันต้องไปหาหมอ|Ich brauche einen Arzt|อิช เบราเคอ ไอเนน อาร์สท์"],
+["m6","บ้าน & ที่พัก","🏠",0,"อพาร์ตเมนต์|Wohnung|โวนุง;ค่าเช่า|Miete|มีเทอ;กุญแจ|Schlüssel|ชลึสเซิล;ประตู|Tür|ทือร์;หน้าต่าง|Fenster|เฟนสเทอร์;ห้องครัว|Küche|คึเชอ;ห้องนอน|Schlafzimmer|ชลาฟทซิมเมอร์;ห้องน้ำ|Badezimmer|บาเดอทซิมเมอร์;เตียง|Bett|เบทท์;โต๊ะ|Tisch|ทิช;เก้าอี้|Stuhl|ชทูล"],
+["m7","งาน & หน่วยงานราชการ","🏛️",0,"งาน|Arbeit|อาร์ไบท์;สำนักงาน|Büro|บือโร;หัวหน้า|Chef|เชฟ;เพื่อนร่วมงาน|Kollege|คอลเลเกอ;สัญญา|Vertrag|แฟร์ทราก;เงินเดือน|Gehalt|เกอฮัลท์;ภาษี|Steuern|ชทอยเออร์น;ที่อยู่|Adresse|อาเดรสเซอ;วันเกิด|Geburtsdatum|เกอบวร์ทสดาทุม;นัดหมาย|Termin|แทร์มีน;แบบฟอร์ม|Formular|ฟอร์มูลาร์"],
+["b3","อากาศ & ธรรมชาติ","☀️",1,"ดวงอาทิตย์|Sonne|ซอนเนอ;ฝน|Regen|เรเกน;หิมะ|Schnee|ชเนอ;ลม|Wind|วินท์;เมฆ|Wolke|วอลเคอ;ร้อน|heiß|ไฮส์;หนาว|kalt|คัลท์;ฤดูร้อน|Sommer|ซอมเมอร์;ฤดูหนาว|Winter|วินเทอร์;วันนี้อากาศดี|Heute ist schönes Wetter|ฮอยเทอ อิสท์ เชอเนส เวทเทอร์"],
+["b4","สี & คำคุณศัพท์","🎨",1,"ใหญ่|groß|โกรส;เล็ก|klein|ไคลน์;ดี|gut|กูท;ไม่ดี|schlecht|เชลชท์;ใหม่|neu|นอย;เก่า|alt|อัลท์;สีแดง|rot|โรท;สีน้ำเงิน|blau|เบลาว์;สีเขียว|grün|กรึน;สีดำ|schwarz|ชวาร์ทส์;สีขาว|weiß|ไวส์"]);
+D.push(["m8","กริยาสำคัญ","⚡",0,"ฉันต้องการ|Ich will|อิช วิลล์;ฉันทำได้|Ich kann|อิช คัน;ฉันต้อง|Ich muss|อิช มุสส์;ฉันไป|Ich gehe|อิช เกเออ;ฉันมา|Ich komme|อิช คอมเมอ;ฉันเห็น|Ich sehe|อิช เซเออ;ฉันกิน|Ich esse|อิช เอสเซอ;ฉันดื่ม|Ich trinke|อิช ทริงเกอ;ฉันพูด|Ich spreche|อิช ชเปรเชอ;ฉันเข้าใจ|Ich verstehe|อิช แฟร์ชเตเฮอ;ฉันรู้|Ich weiß|อิช ไวส์;ฉันเรียน|Ich lerne|อิช แลร์เนอ;ฉันทำงาน|Ich arbeite|อิช อาร์ไบเทอ"],
+["m9","ร้านอาหารแบบละเอียด","🍷",0,"โต๊ะสำหรับสองคน|Einen Tisch für zwei, bitte|ไอเนน ทิช ฟือร์ ฉไว บิทเทอ;เมนู|Speisekarte|ชไปเซอคาร์เทอ;ฉันขอ ...|Ich nehme ...|อิช เนเมอ;อร่อย|lecker|เล็คเคอร์;ซุป|Suppe|ซุปเพอ;สลัด|Salat|ซาลาท;ปลา|Fisch|ฟิช;หวาน|süß|ซึส;เผ็ด|scharf|ชาร์ฟ;มีอาหารมังสวิรัติไหม|Haben Sie etwas Vegetarisches?|ฮาเบิน ซี เอ็ทวาส เวเกทาริเชส;ขอใบเสร็จ|Eine Quittung, bitte|ไอเนอ ควิททุง บิทเทอ;ทิป|Trinkgeld|ทริงค์เกลท์"],
+["m10","เดินทางและที่พัก","✈️",0,"ตั๋วเที่ยวเดียว|Einfache Fahrt|ไอน์ฟาเคอ ฟาร์ท;ไปกลับ|Hin und zurück|ฮิน อุนท์ ซูรึค;สนามบิน|Flughafen|ฟลุคฮาเฟิน;เครื่องบิน|Flugzeug|ฟลุคซอยก์;ชานชาลา|Gleis|ไกลส์;ล่าช้า|Verspätung|แฟร์ชเปทุง;กระเป๋าเดินทาง|Koffer|คอฟเฟอร์;พาสปอร์ต|Reisepass|ไรเซอพาส;โรงแรม|Hotel|โฮเทล;ฉันจองห้องไว้|Ich habe ein Zimmer reserviert|อิช ฮาเบอ ไอน์ ซิมเมอร์ เรเซอร์เวียร์ท;แท็กซี่|Taxi|ทักซี"],
+["b5","เวลา & ช่วงเวลา","⏰",1,"กี่โมงแล้ว|Wie spät ist es?|วี ชเปท อิสท์ เอส;นาฬิกา / โมง|Uhr|อูร์;นาที|Minute|มินูเทอ;ชั่วโมง|Stunde|ชทุนเดอ;วันนี้|heute|ฮอยเทอ;พรุ่งนี้|morgen|มอร์เกน;เมื่อวาน|gestern|เกสเทิร์น;ตอนนี้|jetzt|เยทซท์;เร็ว ๆ นี้|bald|บัลท์;เสมอ|immer|อิมเมอร์;ไม่เคย|nie|นี"],
+["b6","เสื้อผ้า","👕",1,"กางเกง|Hose|โฮเซอ;เสื้อเชิ้ต|Hemd|เฮมท์;เสื้อยืด|T-Shirt|ทีเชิร์ท;เสื้อกันหนาว|Jacke|ยัคเคอ;รองเท้า|Schuhe|ชูเออ;ชุดเดรส|Kleid|ไคลท์;กระโปรง|Rock|ร็อค;หมวกไนลอน|Mütze|มึทเซอ;ไซซ์ไหน|Welche Größe?|เวลเชอ เกรอเซอ;ลองได้ไหม|Kann ich das anprobieren?|คัน อิช ดาส อันโพรบีเรน"],
+["b7","สัตว์","🐾",1,"สุนัข|Hund|ฮุนท์;แมว|Katze|คัทเซอ;นก|Vogel|โฟเกิล;ม้า|Pferd|เพอร์ท;วัว|Kuh|คู;หมู|Schwein|ชไวน์;ช้าง|Elefant|เอเลฟานท์;หมี|Bär|แบร์;กระต่าย|Hase|ฮาเซอ;เป็ด|Ente|เอนเทอ"]);
+D.push(["m11","สนทนาทั่วไป & ความรู้สึก","💬",0,"สบายดี ขอบคุณ|Gut, danke|กูท ดังเคอ;แล้วคุณล่ะ|Und dir?|อุนท์ เดียร์;ยินดีที่ได้รู้จัก|Freut mich|ฟรอยท์ มิช;คุณมาจากไหน|Woher kommst du?|โวแฮร์ คอมสท์ ดู;ฉันมาจากไทย|Ich komme aus Thailand|อิช คอมเมอ เอาส์ ไทลันท์;คุณพูดภาษาอังกฤษไหม|Sprichst du Englisch?|ชไปรชสท์ ดู เอ็งลิช;พูดอีกครั้งได้ไหม|Noch einmal, bitte|น็อค ไอน์มาล บิทเทอ;ไม่มีปัญหา|Kein Problem|ไคน์ โพรเบลม;ฉันดีใจ|Ich freue mich|อิช ฟรอยเออ มิช;ฉันเศร้า|Ich bin traurig|อิช บิน เทราริช;ฉันเหนื่อย|Ich bin müde|อิช บิน มือเดอ;เยี่ยมมาก|Super|ซูเปอร์"],
+["m12","ซื้อของ & ซูเปอร์มาร์เก็ต","🛒",0,"ซูเปอร์มาร์เก็ต|Supermarkt|ซูเปอร์มาร์คท์;ตะกร้า|Korb|คอร์พ;ไข่|Ei|ไอ;ชีส|Käse|เคเซอ;เนย|Butter|บุทเทอร์;ผัก|Gemüse|เกอมือเซอ;แอปเปิล|Apfel|อัพเฟิล;กล้วย|Banane|บานาเนอ;น้ำตาล|Zucker|ซุคเคอร์;เกลือ|Salz|ซัลทซ์;ถุง|Tüte|ทือเทอ;ขอถุงหน่อย|Eine Tüte, bitte|ไอเนอ ทือเทอ บิทเทอ;จ่ายด้วยบัตรได้ไหม|Kann ich mit Karte zahlen?|คัน อิช มิท คาร์เทอ ซาเลิน"],
+["b8","ตัวเลข 11–1000","🔢",1,"สิบเอ็ด|elf|เอลฟ์;สิบสอง|zwölf|ทสเวิลฟ์;ยี่สิบ|zwanzig|ทสวันทซิช;สามสิบ|dreißig|ไดรซิช;สี่สิบ|vierzig|เฟียร์ทซิช;ห้าสิบ|fünfzig|ฟึนฟ์ทซิช;หนึ่งร้อย|hundert|ฮุนเดิร์ท;หนึ่งพัน|tausend|เทาเซนท์;ศูนย์|null|นุลล์;ครึ่ง|halb|ฮัลพ์"]);
+var MOD={},MS=[],ALL=[];
+D.forEach(function(d){var m={id:d[0],n:d[1],e:d[2],b:d[3]};m.c=d[4].split(";").map(function(x,i){var p=x.split("|"),c={id:d[0]+"_"+i,th:p[0],de:p[1],ph:p[2]};ALL.push(c);return c});MOD[m.id]=m;MS.push(m)});
+var $=function(i){return document.getElementById(i)};
+var st={};try{st=JSON.parse(localStorage.getItem("thapp")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("thapp",JSON.stringify(st))}catch(e){}}
+var A=$("app"),V={v:"home"},VO=[];
+function lv(){try{VO=speechSynthesis.getVoices()||[]}catch(e){}}lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}
+function toast(m){var d=document.createElement("div");d.style.cssText="position:fixed;left:16px;right:16px;bottom:24px;background:#2d2f33;color:#fff;padding:12px 16px;border-radius:12px;z-index:9;text-align:center";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},3500)}
+function speak(t){if(!window.speechSynthesis){toast("เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน ลองใช้ Chrome หรือ Safari");return}
+lv();var v=null;for(var i=0;i<VO.length;i++)if(/^de/i.test(VO[i].lang.replace("_","-"))){v=VO[i];break}
+if(VO.length&&!v)toast("ไม่พบเสียงภาษาเยอรมันในเครื่อง ติดตั้งได้ในการตั้งค่าเสียงอ่านของมือถือ");
+var u=new SpeechSynthesisUtterance(t);u.lang="de-DE";if(v)u.voice=v;u.rate=.85;
+try{speechSynthesis.cancel();speechSynthesis.resume();setTimeout(function(){speechSynthesis.speak(u)},80)}catch(e){}}
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
+function go(v,k){V={v:v,k:k,i:0,fl:0};if(v=="cards"&&k!="rnd"){var r=(st._rc||[]).filter(function(x){return x!=k});r.unshift(k);st._rc=r.slice(0,3);save()}render()}
+function hdr(t){return "<div class=top><button class=back onclick=\"go('home')\">← กลับ</button><h2>"+t+"</h2></div>"}
+var GR=[["พื้นฐาน",["m1","m11","m8","m4","b1","b5"]],["ชีวิตประจำวัน",["m2","m9","m6","m5","b6","b4"]],["เดินทาง & ช้อปปิ้ง",["m3","m12","m10"]],["งาน & ราชการ",["m7"]],["โบนัส",["b2","b3","b7","b8"]]];
+function wkc(){var m=new Date(Date.now()-((new Date().getDay()+6)%7)*864e5).toLocaleDateString("sv");return(st._wd||[]).filter(function(x){return x>=m}).length}
+function tl(k){var m=MOD[k],d=m.c.filter(function(c){return st[c.id]==1}).length;return "<button class='tile"+(m.b?" bonus":"")+"' onclick=\"go('cards','"+k+"')\"><span class=cy>"+m.e+"</span><b>"+m.n+"</b><span class=mut>"+d+" / "+m.c.length+"</span></button>"}
+function tg(i){var o=st._go||{};o[i]=!(o[i]!==undefined?o[i]:i==0);st._go=o;save();render()}
+function startAll(){startQuiz("all")}
+function sr(s){return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
+function smp(n,r){var a=ALL.slice(),o=[];while(o.length<n&&a.length)o.push(a.splice(Math.floor((r||Math.random)()*a.length),1)[0]);return o}
+function mkq(c,rev,r){var a=rev?c.th:c.de,p=ALL.map(function(o){return rev?o.th:o.de}),d=p.filter(function(x,j){return x!=a&&p.indexOf(x)==j}),o=[],rr=r||Math.random;while(o.length<3&&d.length)o.push(d.splice(Math.floor(rr()*d.length),1)[0]);return{q:rev?c.de:c.th,a:a,g:c.de,c:c,r:rev,o:shuf(o.concat([a])),h:rev?"แปลเป็นภาษาไทยว่าอะไร?":"ภาษาเยอรมันพูดว่าอะไร?"}}
+function dl(){var t=today(),y=new Date(Date.now()-864e5).toLocaleDateString("sv"),s=(st._ds==t||st._ds==y)?st._sk||0:0;return"🔥 ภารกิจประจำวัน"+(st._ds==t?" ✓":s?" · "+s+" วันติด":"")}
+function startDaily(){var r=sr(+today().replace(/-/g,"")),qs=smp(12,r).map(function(c,i){return mkq(c,i%2,r)});V={v:"quiz",k:"d",qs:qs,i:0,sc:0,ans:null};render();aq()}
+function wod(){var c=smp(1,sr(+today().replace(/-/g,"")+7))[0];return"<div class=tile style='min-height:0;width:100%;margin:0 0 12px;cursor:default'><div class=mut>💡 คำประจำวัน</div><div style='font-size:22px;font-weight:700'>"+c.de+"</div><div class=ph style='font-size:16px;margin:2px 0'>"+c.ph+"</div><div class=mut>"+c.th+"</div><button class=spk style='margin-top:8px' data-t='"+c.de+"' onclick='speak(this.dataset.t)'>🔊 ฟัง</button></div>"}
+var TM;
+function nq(){V.q=mkq(smp(1)[0],0)}
+function startRace(){clearInterval(TM);V={v:"race",t:60,sc:0,sk:0,mx:0,end:0};nq();render();TM=setInterval(function(){if(V.v!="race"||V.end){clearInterval(TM);return}V.t--;if(V.t<=0){V.end=1;clearInterval(TM);st._xp=(st._xp||0)+V.sc*2;day();save();chkb();render();return}var e=$("tm");if(e)e.textContent=V.t},1000)}
+function rans(j){if(V.end)return;var x=V.q;if(x.o[j]==x.a){V.sc++;V.sk++;if(V.sk>V.mx)V.mx=V.sk;st[x.c.id]=1}else{V.sk=0;V.t=Math.max(1,V.t-5);st[x.c.id]=2}save();nq();render()}
+function race(){var h=hdr("แข่งกับเวลา");if(V.end)return h+"<div class=q>⏱ "+V.sc+" คะแนน</div><p class=mut style='text-align:center'>ตอบถูกติดกันสูงสุด: "+V.mx+"</p><button class='btn g' onclick=startRace()>เล่นอีกครั้ง</button>";var q=V.q;h+="<div class=row style='justify-content:space-between;font-weight:700'><span>⏱ <span id=tm>"+V.t+"</span> วิ</span><span>คะแนน "+V.sc+"</span><span>🔥 "+V.sk+"</span></div><div class=q>"+q.q+"</div>";q.o.forEach(function(o,j){h+="<button class=opt onclick=rans("+j+")>"+o+"</button>"});return h+"<p class=mut style='text-align:center'>ตอบผิด = หัก 5 วินาที</p>"}
+function startPz(){var ok=function(c){return c.de.length>=4&&c.de.length<=9&&c.de.indexOf(" ")<0&&c.de.indexOf("-")<0&&!/[!?.,]/.test(c.de)};V={v:"pz",qs:shuf(ALL.filter(ok)).slice(0,8),i:0,sc:0};pzn();render()}
+function pzn(){var c=V.qs[V.i];if(!c)return;var w=c.de.toLowerCase().split(""),t,n=0;do{t=shuf(w);n++}while(t.join("")==w.join("")&&n<9);V.tl=t;V.pl=[];V.res=null}
+function pt(i){if(V.res!==null||V.pl.indexOf(i)>-1)return;V.pl.push(i);var c=V.qs[V.i];if(V.pl.length==V.tl.length){var w=V.pl.map(function(k){return V.tl[k]}).join("");if(w==c.de.toLowerCase()){V.res=1;V.sc++;st._xp=(st._xp||0)+10;st[c.id]=1;day();save();chkb();speak(c.de)}else V.res=0}render()}
+function pu(){V.pl.pop();render()}
+function pretry(){V.pl=[];V.res=null;render()}
+function pnext(){V.i++;if(V.i<V.qs.length)pzn();render()}
+function pz(){var h=hdr("ปริศนาตัวอักษร");if(V.i>=V.qs.length)return h+"<div class=q>"+V.sc+" / "+V.qs.length+"</div><button class='btn g' onclick=startPz()>เล่นอีกครั้ง</button>";var c=V.qs[V.i],cl=V.res===1?" ok":V.res===0?" no":"";h+="<div class=mut style='text-align:center'>คำที่ "+(V.i+1)+" จาก "+V.qs.length+"</div><div class=q style='margin:12px 0 4px'>"+c.th+"</div><p class=mut style='text-align:center'>เรียงตัวอักษรให้เป็นคำภาษาเยอรมัน</p><div class='tl sl"+cl+"'>";V.tl.forEach(function(_,k){h+="<span>"+(V.pl[k]!==undefined?V.tl[V.pl[k]]:"_")+"</span>"});h+="</div><div class=tl>";V.tl.forEach(function(l,k){h+="<button "+(V.pl.indexOf(k)>-1?"disabled":"")+" onclick=pt("+k+")>"+l+"</button>"});h+="</div>";if(V.res===1)h+="<p style='text-align:center;color:var(--g);font-weight:700'>✓ ถูกต้อง! "+c.de+" · "+c.ph+"</p><button class='btn g' onclick=pnext()>ต่อไป</button>";else{if(V.res===0)h+="<p style='text-align:center;color:var(--r);font-weight:700'>✗ ยังไม่ถูก</p>";h+="<div class=row><button class='btn o' onclick='"+(V.res==0?"pretry()":"pu()")+"'>"+(V.res==0?"ลองใหม่":"ลบตัวสุดท้าย")+"</button><button class='btn o' onclick=pnext()>ข้าม</button></div>"}return h}
+function grn(){var kn=ALL.filter(function(c){return st[c.id]==1});MOD.rnd={id:"rnd",n:"สุ่มฝึก",e:"🎲",c:shuf(kn.length>=4?kn:ALL).slice(0,20)};go("cards","rnd")}
+function ger(){var p=ALL.filter(function(c){return st[c.id]==2});if(!p.length){toast("ยังไม่มีคำที่ต้องฝึกซ้ำ 🎉");return}MOD.rnd={id:"rnd",n:"ฝึกคำที่ผิด",e:"🧠",c:shuf(p)};go("cards","rnd")}
+function home(){var n=ALL.filter(function(c){return st[c.id]==1}).length,t=ALL.length,rc=(st._rc||[]).filter(function(k){return MOD[k]}).slice(0,3);
+var h="<h1>เยอรมันสำหรับคนไทย</h1><div class=bar><i style='width:"+Math.round(n/t*100)+"%'></i></div><div class=mut><b>"+n+" จาก "+t+"</b> คำที่จำได้แล้ว</div><div style='height:12px'></div>"+lvlTile()+wod()+"<button class=btn onclick=startPath()>▶️ เรียนวันนี้ · 8 คำใหม่</button><div style='height:10px'></div><button class='btn g' onclick=startDaily()>"+dl()+"</button><div style='height:10px'></div><div class=row><button class='btn g' onclick=\"go('games')\">🎮 เกม</button><button class='btn o' onclick=grn()>🎲 สุ่มฝึก</button></div><div style='height:10px'></div><button class='btn o' onclick=\"go('gram')\">📖 ไวยากรณ์สั้น ๆ</button><div style='height:10px'></div><button class='btn o' onclick=ger()>🧠 ฝึกคำที่ผิด ("+ALL.filter(function(c){return st[c.id]==2}).length+")</button>";
+h+="<div class=mut style='margin-top:14px'>เริ่มเลย</div><div class=grid style='margin-top:6px'><button class=tile onclick=\"go('alpha')\"><span class=cy>Aa</span><b>ตัวอักษรเยอรมัน</b><span class=mut>"+L.length+" ตัว</span></button>"+rc.map(tl).join("")+"</div>";
+GR.forEach(function(g,i){var d=0,tt=0,o=st._go&&st._go[i]!==undefined?st._go[i]:i==0;g[1].forEach(function(k){tt+=MOD[k].c.length;d+=MOD[k].c.filter(function(c){return st[c.id]==1}).length});h+="<button class=gh onclick=tg("+i+")><span>"+(o?"▾":"▸")+" "+g[0]+"</span><span class=mut>"+d+"/"+tt+"</span></button>";if(o)h+="<div class=grid style='margin-top:10px'>"+g[1].map(tl).join("")+"</div>"});
+return h+"<div style='height:16px'></div><button class='btn o' onclick=\"go('set')\">⚙️ ตั้งค่า</button>"}
+function alpha(){var h=hdr("ตัวอักษรเยอรมัน")+"<p class=mut>แตะ “ฟัง” เพื่อฝึกออกเสียง</p><div class=letters>";
+L.forEach(function(x,i){h+="<div class=lt><div class=cy>"+x.l+"</div><div class=s>"+x.t+"</div><div class=t>"+x.n+"</div><button class=spk onclick='speak(L["+i+"].l.charAt(0))'>🔊 ฟัง</button></div>"});
+return h+"</div><div style='height:12px'></div><button class='btn g' onclick=\"startQuiz('alpha')\">ทำควิซ</button>"}
+function cards(){var m=MOD[V.k],P=m.c,c=P[V.i],h=hdr(m.e+" "+m.n);
+h+="<div class=mut style='text-align:center'>การ์ดที่ "+(V.i+1)+" จาก "+P.length+(st[c.id]==1?" · ✓ จำได้แล้ว":"")+"</div>";
+h+="<div class=scene><div class='fc"+(V.fl?" f":"")+"' onclick='flipc()'>"+cface(c)+"</div></div>";
+h+="<div class=row><button class=btn onclick='mark(2)'>ต้องฝึกอีก</button><button class='btn g' onclick='mark(1)'>จำได้แล้ว</button></div><div style='height:12px'></div><button class='btn o' onclick=\"startQuiz('"+V.k+"')\">ทำควิซหมวดนี้</button>";return h}
+function flipc(){V.fl^=1;document.querySelector(".fc").classList.toggle("f",!!V.fl);if(V.fl&&!st._rv)speak(MOD[V.k].c[V.i].de)}
+function mark(s){var P=MOD[V.k].c;st[P[V.i].id]=s;if(s==1)st._xp=(st._xp||0)+5;day();save();chkb();V.i=(V.i+1)%P.length;V.fl=0;render()}
+function startQuiz(k){var al=k=="alpha",src=al?L:(k=="all"?ALL:k=="path"?PW:MOD[k].c);
+var qs=shuf(src).slice(0,15).map(function(it,i){var r=!al&&i%2==1,q,a,g;
+if(al){q=it.l.charAt(0);a=it.t;g=q}else{q=r?it.de:it.th;a=r?it.th:it.de;g=it.de}
+var pool=(al?L.map(function(x){return x.t}):ALL.map(function(c){return r?c.th:c.de}));
+var d=shuf(pool.filter(function(x,j){return x!=a&&pool.indexOf(x)==j})).slice(0,3);
+return{q:q,a:a,g:g,c:al?null:it,r:r,o:shuf(d.concat([a])),h:al?"ตัวอักษรนี้อ่านว่าอะไร?":r?"แปลเป็นภาษาไทยว่าอะไร?":"ภาษาเยอรมันพูดว่าอะไร?"}});
+V={v:"quiz",k:k,qs:qs,i:0,sc:0,ans:null};render();aq()}
+function aq(){var x=V.qs&&V.qs[V.i];if(x&&(x.r||x.say))speak(x.say||x.q)}
+function restart(){V.gl!==undefined?gx(V.gl):V.k=="d"?startDaily():V.k=="hq"?startHq():V.k=="tf"?startTF():startQuiz(V.k)}
+function ans(j){var x=V.qs[V.i],ok=x.o[j]==x.a;V.ans=j;if(ok)V.sc++;award(ok,x.c);if(x.g)speak(x.g);render()}
+function quiz(){var h=hdr("ควิซ");if(V.i>=V.qs.length){var p=Math.round(V.sc/V.qs.length*100);if(V.k=="alpha"&&p>=80){st._al=1;save();chkb()}if(V.gl!==undefined){var gg=st._gl||{};gg[V.gl]=Math.max(gg[V.gl]||0,V.sc);st._gl=gg;save();chkb()}if(V.k=="d"&&st._ds!=today()){var yy=new Date(Date.now()-864e5).toLocaleDateString("sv");st._sk=st._ds==yy?(st._sk||0)+1:1;st._ds=today();st._xp=(st._xp||0)+30;save();chkb()}
+return h+"<div class=q>"+(p>=80?"🎉":"💪")+" "+V.sc+" / "+V.qs.length+"</div><p class=mut style='text-align:center'>"+(p>=80?"เยี่ยมมาก!":"ลองอีกครั้งนะ สู้ ๆ!")+"</p><button class='btn g' onclick=\"restart()\">เล่นอีกครั้ง</button><div style='height:10px'></div><button class='btn o' onclick=\"go('home')\">กลับหน้าแรก</button>"}
+var x=V.qs[V.i];h+="<div class=mut style='text-align:center'>คำถามที่ "+(V.i+1)+" จาก "+V.qs.length+"</div><div class=mut style='text-align:center;margin-top:12px'>"+x.h+"</div><div class=q>"+x.q+"</div>";
+x.o.forEach(function(o,j){var c="opt";if(V.ans!==null){if(o==x.a)c+=" ok";else if(j==V.ans)c+=" no"}h+="<button class='"+c+"' "+(V.ans!==null?"disabled":"onclick=ans("+j+")")+">"+o+"</button>"});
+if(V.ans!==null){var ok=x.o[V.ans]==x.a;h+="<p style='text-align:center;font-weight:700;color:var(--"+(ok?"g":"r")+")'>"+(ok?"ถูกต้อง! ✓":"ยังไม่ถูก ✗")+"</p><button class='btn g' onclick='V.i++;V.ans=null;render();aq()'>ต่อไป</button>"}
+return h}
+function render(){if(!(V.v=="quiz"&&V.ans!==null))window.scrollTo(0,0);A.innerHTML=V.v=="home"?home():V.v=="alpha"?alpha():V.v=="cards"?cards():V.v=="games"?games():V.v=="mem"?mem():V.v=="ach"?ach():V.v=="gram"?gram():V.v=="les"?les():V.v=="path"?path():V.v=="set"?settings():V.v=="race"?race():V.v=="pz"?pz():quiz()}
+function today(){return new Date().toLocaleDateString('sv')}
+function day(){var t=today(),w=st._wd||[];if(w.indexOf(t)<0){w.push(t);st._wd=w.slice(-21)}}
+function lvl(){return Math.floor(Math.sqrt((st._xp||0)/60))+1}
+function award(ok,c){var l0=lvl();if(ok)st._xp=(st._xp||0)+10;if(c)st[c.id]=ok?1:2;day();save();chkb();if(lvl()>l0)toast("🎉 ถึงเลเวล "+lvl()+" แล้ว!")}
+var B=[["k1","🌱","ก้าวแรก","จำได้ 1 คำ",function(k){return k>=1}],["k25","📘","25 คำ","จำได้ 25 คำ",function(k){return k>=25}],["k50","📚","50 คำ","จำได้ 50 คำ",function(k){return k>=50}],["lv","⭐","เลเวล 3","ถึงเลเวล 3",function(){return lvl()>=3}],["d3","🔥","3 วัน","เรียน 3 วันที่ต่างกัน",function(){return(st._wd||[]).length>=3}],["al","🔤","อักษรเยอรมัน","ควิซตัวอักษรได้ 80%",function(){return st._al==1}],["mm","🧩","นักจับคู่","เล่นเกมจับคู่จบ",function(){return st._mm==1}]];
+function bdg(){var k=ALL.filter(function(c){return st[c.id]==1}).length;return B.filter(function(b){return b[4](k)}).map(function(b){return b[0]})}
+function chkb(){var e=bdg(),o=st._bd||[],n=B.filter(function(b){return e.indexOf(b[0])>-1&&o.indexOf(b[0])<0});if(n.length){st._bd=e;save();toast("🏅 ได้เหรียญใหม่: "+n[0][2])}}
+function lvlTile(){var xp=st._xp||0,l=lvl(),lo=60*(l-1)*(l-1),hi=60*l*l;return "<button class=tile style='min-height:0;width:100%;margin:0 0 12px' onclick=\"go('ach')\"><b>⭐ เลเวล "+l+" · "+xp+" XP</b><div class=bar><i style='width:"+Math.round((xp-lo)/(hi-lo)*100)+"%'></i></div><span class=mut>📅 สัปดาห์นี้: "+wkc()+" / 7 วัน · 🏅 "+bdg().length+" เหรียญ</span></button>"}
+function ach(){var xp=st._xp||0,l=lvl(),lo=60*(l-1)*(l-1),hi=60*l*l,e=bdg(),h=hdr("รางวัลของฉัน");h+="<div class=tile style='min-height:0;margin-bottom:12px;cursor:default'><b>⭐ เลเวล "+l+"</b><div class=bar><i style='width:"+Math.round((xp-lo)/(hi-lo)*100)+"%'></i></div><span class=mut>"+xp+" / "+hi+" XP</span></div><h2>เหรียญ ("+e.length+" จาก "+B.length+")</h2><div class=letters>";B.forEach(function(b){h+="<div class=lt style='opacity:"+(e.indexOf(b[0])>-1?1:.35)+"'><div class=cy>"+b[1]+"</div><div class=s>"+b[2]+"</div><div class=t>"+b[3]+"</div></div>"});return h+"</div>"}
+function pick(n){return shuf(ALL).slice(0,n)}
+function others(a,f){var p=ALL.map(f);return shuf(p.filter(function(x,j){return x!=a&&p.indexOf(x)==j})).slice(0,3)}
+function startHq(){V={v:"quiz",k:"hq",i:0,sc:0,ans:null,qs:pick(10).map(function(c){return{q:"🔊 ?",say:c.de,a:c.th,g:c.de,c:c,o:shuf(others(c.th,function(o){return o.th}).concat([c.th])),h:"ฟังแล้วเลือกคำแปลภาษาไทย"}})};render();aq()}
+function startTF(){V={v:"quiz",k:"tf",i:0,sc:0,ans:null,qs:pick(15).map(function(c){var ok=Math.random()<.5,s=ok?c.de:others(c.de,function(o){return o.de})[0];return{q:c.th+" → "+s,a:ok?"ถูก":"ผิด",g:c.de,c:c,o:["ถูก","ผิด"],h:"คำแปลนี้ถูกต้องไหม?"}})};render()}
+function startMem(){var P=shuf(ALL.filter(function(c){return c.th.length<14&&c.de.length<14})).slice(0,6),cs=[];P.forEach(function(c){cs.push({id:c.id,t:c.th,s:"th"});cs.push({id:c.id,t:c.de,s:"de"})});V={v:"mem",cs:shuf(cs),open:[],done:{},mv:0,lock:0};render()}
+function mflip(i){if(V.lock||V.done[i]||V.open.indexOf(i)>-1)return;V.open.push(i);var c=V.cs[i];if(c.s=="de")speak(c.t);if(V.open.length==2){V.mv++;var a=V.cs[V.open[0]],b=V.cs[V.open[1]],o=V.open.slice();if(a.id==b.id&&a.s!=b.s){V.done[o[0]]=1;V.done[o[1]]=1;V.open=[];if(Object.keys(V.done).length==V.cs.length){st._mm=1;st._xp=(st._xp||0)+30;day();save();chkb()}}else{V.lock=1;setTimeout(function(){V.open=[];V.lock=0;rm()},900)}}rm()}
+function rm(){A.innerHTML=mem()}
+function mem(){var n=V.cs.length,dn=Object.keys(V.done).length,h=hdr("เกมจับคู่")+"<p class=mut>จับคู่ไทย–เยอรมัน จำนวนครั้ง: <b>"+V.mv+"</b></p>";if(dn==n)h+="<div class=q>🎉 สำเร็จใน "+V.mv+" ครั้ง</div><button class='btn g' onclick='startMem()'>เล่นอีกครั้ง</button><div style='height:12px'></div>";h+="<div class=mg>";V.cs.forEach(function(c,i){var o=V.done[i]||V.open.indexOf(i)>-1;h+="<button class='mc"+(V.done[i]?" dn":o?" op":"")+"' onclick='mflip("+i+")'>"+(o?c.t:"?")+"</button>"});return h+"</div>"}
+function games(){var h=hdr("เกม");[["startMem()","🧩","เกมจับคู่","ไทย–เยอรมัน"],["startTF()","✅","ถูกหรือผิด","15 ข้อ"],["startHq()","🎧","ควิซฟังเสียง","10 ข้อ"],["startAll()","🎯","ควิซรวมทุกหมวด","15 ข้อ"],["startDaily()","🔥","ภารกิจประจำวัน","12 ข้อ"],["startRace()","⏱","แข่งกับเวลา","60 วินาที"],["startPz()","🔤","ปริศนาตัวอักษร","8 คำ"]].forEach(function(g){h+="<button class=gh onclick='"+g[0]+"'><span>"+g[1]+" "+g[2]+"</span><span class=mut>"+g[3]+"</span></button>"});return h}
+var GL=[
+{t:"คำนาม: der / die / das",e:"1️⃣",x:"คำนามเยอรมันมี 3 เพศ: <b>der</b> (ชาย) <b>die</b> (หญิง) <b>das</b> (กลาง) ควรจำคำนามพร้อมคำนำหน้าเสมอ",ex:["der Mann|ผู้ชาย","die Frau|ผู้หญิง","das Kind|เด็ก"],q:["ผู้หญิง = ___ Frau|die|der,das","ผู้ชาย = ___ Mann|der|die,das","เด็ก = ___ Kind|das|der,die"]},
+{t:"sein (เป็น / อยู่)",e:"2️⃣",x:"<b>sein</b>: ich <b>bin</b>, du <b>bist</b>, er/sie/es <b>ist</b>, wir <b>sind</b>, ihr <b>seid</b>, sie <b>sind</b>",ex:["Ich bin Thai.|ฉันเป็นคนไทย","Er ist müde.|เขาเหนื่อย","Wir sind Freunde.|เราเป็นเพื่อนกัน"],q:["Ich ___ Thai.|bin|ist,bist","Er ___ müde.|ist|bin,sind","Wir ___ Freunde.|sind|seid,ist"]},
+{t:"haben (มี)",e:"3️⃣",x:"<b>haben</b>: ich <b>habe</b>, du <b>hast</b>, er/sie/es <b>hat</b>, wir <b>haben</b>, ihr <b>habt</b>, sie <b>haben</b>",ex:["Ich habe Hunger.|ฉันหิว","Sie hat einen Bruder.|เธอมีพี่/น้องชาย","Wir haben Zeit.|เรามีเวลา"],q:["Ich ___ Hunger.|habe|hast,hat","Du ___ Zeit.|hast|habe,hat","Er ___ ein Kind.|hat|habe,haben"]},
+{t:"ประโยคคำถาม",e:"4️⃣",x:"<b>Wer</b> ใคร · <b>Was</b> อะไร · <b>Wo</b> ที่ไหน · <b>Wie</b> อย่างไร · <b>Wann</b> เมื่อไหร่ คำกริยาอยู่ตำแหน่งที่ 2 เสมอ",ex:["Wo ist der Bahnhof?|สถานีรถไฟอยู่ที่ไหน","Wie heißt du?|คุณชื่ออะไร","Was ist das?|นี่คืออะไร"],q:["___ ist der Bahnhof? (ที่ไหน)|Wo|Wer,Wie","___ heißt du? (อย่างไร)|Wie|Wo,Wann","___ ist das? (อะไร)|Was|Wer,Wo"]},
+{t:"การปฏิเสธ",e:"5️⃣",x:"<b>nicht</b> ปฏิเสธกริยาหรือคำคุณศัพท์ · <b>kein</b> ปฏิเสธคำนามที่ใช้ ein ได้",ex:["Ich bin nicht müde.|ฉันไม่เหนื่อย","Ich habe kein Auto.|ฉันไม่มีรถ","Das ist nicht gut.|นี่ไม่ดี"],q:["Ich habe ___ Auto.|kein|nicht,nein","Ich bin ___ müde.|nicht|kein,nein","Das ist ___ gut.|nicht|kein,nein"]},
+{t:"Ich möchte… (ขอ / อยากได้)",e:"6️⃣",x:"ใช้ <b>möchte</b> เพื่อขออย่างสุภาพ: ich <b>möchte</b>, du <b>möchtest</b>, wir/Sie <b>möchten</b> กริยาตัวที่สองไปอยู่ท้ายประโยค",ex:["Ich möchte einen Kaffee.|ฉันขอกาแฟ","Ich möchte zahlen.|ฉันอยากจ่ายเงิน","Möchten Sie Wasser?|คุณต้องการน้ำไหม"],q:["Ich ___ Wasser.|möchte|möchten,möchtest","Du ___ Kaffee?|möchtest|möchte,möchten","Wir ___ zahlen.|möchten|möchte,möchtest"]}];
+B.push(["gr","📖","ไวยากรณ์","ผ่านทุกบทไวยากรณ์",function(){var g=st._gl||{};return GL.every(function(l,i){return(g[i]||0)>=l.q.length-1})}]);
+function gram(){var g=st._gl||{},h=hdr("ไวยากรณ์สั้น ๆ")+"<p class=mut>อ่านสั้น ๆ แล้วฝึก ผ่านบทเรียนโดยผิดได้ไม่เกิน 1 ข้อ</p>";GL.forEach(function(l,i){var ok=(g[i]||0)>=l.q.length-1;h+="<button class=gh onclick=\"V={v:'les',i:"+i+"};render()\"><span>"+l.e+" "+l.t+"</span><span>"+(ok?"✅":"")+"</span></button>"});return h}
+function les(){var l=GL[V.i],h=hdr(l.t)+"<div class=tile style='min-height:0;cursor:default;margin-bottom:12px'>"+l.x+"</div><h2>ตัวอย่าง</h2>";l.ex.forEach(function(s){var p=s.split("|");h+="<div class=tile style='min-height:0;margin-bottom:8px;cursor:default'><b>"+p[0]+"</b><br><span class=mut>"+p[1]+"</span><br><button class=spk style='margin-top:8px' data-t='"+p[0]+"' onclick='speak(this.dataset.t)'>🔊 ฟัง</button></div>"});return h+"<button class='btn g' onclick='gx("+V.i+")'>ทำแบบฝึกหัด</button>"}
+function gx(i){var l=GL[i];V={v:"quiz",k:"g"+i,gl:i,i:0,sc:0,ans:null,qs:shuf(l.q).map(function(s){var p=s.split("|");return{q:p[0],a:p[1],g:"",o:shuf(p[2].split(",").concat([p[1]])),h:"เติมคำที่ถูกต้อง"}})};render()}
+function cface(c){if(st._rv)return"<div class=face><div class=big>"+c.de+"</div><div class=ph>"+c.ph+"</div><button class=spk onclick='event.stopPropagation();speak(MOD[V.k].c[V.i].de)'>🔊 ฟัง</button></div><div class='face back'><div class=big>"+c.th+"</div></div>";return"<div class=face><div class=big>"+c.th+"</div><div class=mut style='margin-top:12px'>แตะเพื่อดูภาษาเยอรมัน</div></div><div class='face back'><div class=big>"+c.de+"</div><div class=ph>"+c.ph+"</div><button class=spk onclick='event.stopPropagation();speak(MOD[V.k].c[V.i].de)'>🔊 ฟัง</button></div>"}
+var PW=[];
+function startPath(){PW=ALL.filter(function(c){return st[c.id]===undefined}).slice(0,8);if(PW.length<8)PW=PW.concat(shuf(ALL.filter(function(c){return st[c.id]==2&&PW.indexOf(c)<0})).slice(0,8-PW.length));if(!PW.length)PW=pick(8);V={v:"path",i:0};render();speak(PW[0].de)}
+function path(){var c=PW[V.i];if(st[c.id]===undefined){st[c.id]=2;save()}return hdr("เรียนวันนี้")+"<div class=bar><i style='width:"+Math.round(V.i/PW.length*100)+"%'></i></div><p class=mut style='text-align:center'>คำที่ "+(V.i+1)+" จาก "+PW.length+"</p><div class=tile style='cursor:default;text-align:center;min-height:200px'><div class=big>"+c.de+"</div><div class=ph>"+c.ph+"</div><p class=mut>"+c.th+"</p><button class=spk onclick='speak(PW[V.i].de)'>🔊 ฟัง</button></div><div style='height:12px'></div><button class='btn g' onclick='pnx()'>ต่อไป</button>"}
+function pnx(){V.i++;if(V.i<PW.length){render();speak(PW[V.i].de)}else startQuiz("path")}
+function applyZ(){A.style.zoom=st._z||1}
+function sz(z){st._z=z;save();applyZ();render()}
+function rvs(n){st._rv=n;save();render()}
+function bkc(){try{return btoa(unescape(encodeURIComponent(JSON.stringify(st))))}catch(e){return""}}
+function cpy(){var t=$("bkt");try{navigator.clipboard.writeText(t.value).then(function(){toast("คัดลอกรหัสแล้ว")},function(){t.select();document.execCommand("copy");toast("คัดลอกรหัสแล้ว")})}catch(e){t.select();toast("เลือกข้อความแล้ว คัดลอกเองได้")}}
+function rst(){try{var j=JSON.parse(decodeURIComponent(escape(atob($("bki").value.trim()))));if(!j||typeof j!="object")throw 0;st=j;save();applyZ();toast("กู้คืนข้อมูลแล้ว");go("home")}catch(e){toast("รหัสไม่ถูกต้อง")}}
+function rz(b){if(b.dataset.s!="1"){b.dataset.s="1";b.textContent="⚠ ลบทั้งหมดจริงหรือ? แตะอีกครั้ง";return}st={};save();applyZ();toast("ลบความก้าวหน้าแล้ว");go("home")}
+function settings(){var z=st._z||1,TA="width:100%;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px;font-size:14px;min-height:80px",h=hdr("ตั้งค่า")+"<h2>ขนาดตัวอักษร</h2><div class=seg>";
+[["เล็ก",.9],["ปกติ",1],["ใหญ่",1.15],["ใหญ่มาก",1.3]].forEach(function(o){h+="<button class='"+(z==o[1]?"on":"")+"' onclick='sz("+o[1]+")'>"+o[0]+"</button>"});
+h+="</div><h2>การ์ดคำศัพท์</h2><div class=seg><button class='"+(st._rv?"":"on")+"' onclick='rvs(0)'>ไทย → เยอรมัน</button><button class='"+(st._rv?"on":"")+"' onclick='rvs(1)'>เยอรมัน → ไทย</button></div>";
+h+="<h2>เสียงอ่าน</h2><button class='btn o' onclick=\"speak('Guten Tag')\">🔊 ทดสอบ: Guten Tag</button><p class=mut>ถ้าไม่ได้ยินเสียง ให้ติดตั้งเสียงภาษาเยอรมันในการตั้งค่าเสียงอ่านของมือถือ</p>";
+h+="<h2>สำรองและกู้คืน</h2><p class=mut>คัดลอกรหัสนี้เก็บไว้ ใช้นำความก้าวหน้าไปใส่ในเครื่องอื่นได้</p><textarea id=bkt readonly style='"+TA+"'>"+bkc()+"</textarea><div style='height:8px'></div><button class='btn g' onclick=cpy()>คัดลอกรหัส</button><p class=mut>กู้คืน: วางรหัสด้านล่าง</p><textarea id=bki style='"+TA+"'></textarea><div style='height:8px'></div><button class='btn o' onclick=rst()>กู้คืน</button>";
+h+="<h2>ติดตั้งเป็นแอป</h2><p class=mut>iPhone (Safari): แตะปุ่มแชร์ แล้วเลือก “เพิ่มลงในหน้าจอโฮม” · Android (Chrome): เมนู ⋮ แล้วเลือก “เพิ่มลงในหน้าจอหลัก”</p><h2>เริ่มใหม่</h2><button class='btn' onclick=rz(this)>ลบความก้าวหน้าทั้งหมด</button>";return h}
+try{applyZ()}catch(e){}
+render();
+</script></body></html>
